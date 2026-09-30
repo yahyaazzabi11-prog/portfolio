@@ -171,18 +171,51 @@ img {
 .nav-logo {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 12px;
     font-family: var(--font-mono);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
+    color: var(--text);
     transition: opacity 0.2s;
 }
 
-.nav-logo:hover { opacity: 0.7; }
+.nav-logo:hover { opacity: 0.85; }
 
-.logo-bracket { color: var(--accent); }
-.logo-text { color: var(--text); padding: 0 2px; }
+.nav-logo-img {
+    display: block;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    object-fit: cover;
+    box-shadow: 0 0 0 0 var(--accent);
+    transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.nav-logo:hover .nav-logo-img {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px -2px rgba(34, 211, 238, 0.45);
+    transform: scale(1.04);
+}
+
+.nav-logo-name {
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.navbar.scrolled .nav-logo-img {
+    width: 34px;
+    height: 34px;
+}
+
+/* Rétro-compat : classes de l'ancien logo texte, gardées vides au cas où */
+.logo-bracket, .logo-text { display: none; }
+
+/* Sur mobile : on garde uniquement l'image (le nom prend trop de place) */
+@media (max-width: 480px) {
+    .nav-logo-name { display: none; }
+}
 
 .nav-menu {
     display: flex;
@@ -290,18 +323,345 @@ img {
     overflow: hidden;
 }
 
-/* Grille de fond inspirée d'un schéma électronique */
-.hero-grid {
+/* ==== Oscilloscope interactif (fond du Hero) ==== */
+.hero-scope {
     position: absolute;
     inset: 0;
-    background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-    opacity: 0.7;
+    overflow: hidden;
     pointer-events: none;
+    z-index: 0;
+}
+
+.scope-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Léger voile pour adoucir la grille (l'agent évite déjà le texte) */
+.hero-scope::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at center, var(--bg) 0%, transparent 75%);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Éléments HUD : cliquables individuellement */
+.scope-status,
+.scope-measure,
+.scope-controls {
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* --- Statut en haut-gauche : LED + canal --- */
+.scope-status {
+    position: absolute;
+    top: 92px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    background: rgba(11, 18, 32, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .scope-status {
+    background: rgba(250, 251, 252, 0.7);
+}
+
+.scope-led {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981, 0 0 2px #10b981 inset;
+    animation: scopeLed 1.5s ease-in-out infinite;
+    cursor: pointer;
+}
+
+@keyframes scopeLed {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px #10b981; }
+    50%      { opacity: 0.35; box-shadow: 0 0 3px #10b981; }
+}
+
+.scope-status-text {
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.scope-channel {
+    color: var(--accent);
+    padding-left: 10px;
+    margin-left: 4px;
+    border-left: 1px solid var(--border-strong);
+}
+
+/* --- Panneau MEASURE en haut-droite --- */
+.scope-measure {
+    position: absolute;
+    top: 92px;
+    right: 24px;
+    min-width: 170px;
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: rgba(11, 18, 32, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .scope-measure {
+    background: rgba(250, 251, 252, 0.75);
+}
+
+.scope-measure-title {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.scope-measure-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 2px 0;
+}
+
+.scope-measure-row span:first-child {
+    color: var(--text-muted);
+}
+
+.scope-measure-row span:last-child {
+    color: var(--accent);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Hint interaction en bas-gauche --- */
+.scope-controls {
+    position: absolute;
+    bottom: 32px;
+    left: 24px;
+    padding: 7px 12px;
+    background: rgba(11, 18, 32, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .scope-controls {
+    background: rgba(250, 251, 252, 0.75);
+}
+
+.scope-hint {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    animation: hintPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1;    }
+}
+
+/* --- Badge easter egg TRIGGER --- */
+.scope-trigger-badge {
+    position: absolute;
+    top: 92px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    padding: 5px 14px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    pointer-events: none;
+    z-index: 3;
+    white-space: nowrap;
+}
+
+.scope-trigger-badge.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* On force le hero-container au-dessus du scope */
+.hero-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Le canvas doit recevoir les clics (les enfants HUD ont pointer-events:auto,
+   les boutons du hero-container sont au-dessus grâce à z-index) */
+.scope-canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+
+/* ==== Mini-radar persistant (fixé bas-gauche) ==== */
+.mission-hud {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px 8px 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    background: rgba(11, 18, 32, 0.82);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+[data-theme="light"] .mission-hud {
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.mission-hud.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mission-radar-wrap {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mission-radar {
+    display: block;
+}
+
+.mission-info {
+    min-width: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mission-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mission-lbl { color: var(--text-muted); }
+.mission-val {
+    color: var(--accent);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.mission-bar {
+    margin-top: 4px;
+    height: 3px;
+    background: var(--surface-2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.mission-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+    transition: width 0.35s var(--ease);
+}
+
+
+/* ==== Indicateur "SCANNED" sur chaque numéro de section ==== */
+.section-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-num::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    box-shadow: 0 0 0 0 var(--success);
+    transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.section-header.scanned .section-num::after {
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+    animation: scannedBlink 0.6s ease-out 1;
+}
+
+@keyframes scannedBlink {
+    0%   { box-shadow: 0 0 0 0 var(--success);   transform: scale(1);   }
+    50%  { box-shadow: 0 0 12px 3px var(--success); transform: scale(1.4); }
+    100% { box-shadow: 0 0 8px var(--success);   transform: scale(1);   }
+}
+
+
+/* Responsive : sur mobile, on cache le HUD hero interactif ; radar réduit */
+@media (max-width: 768px) {
+    .scope-status {
+        top: 78px;
+        left: 14px;
+        font-size: 10px;
+        padding: 5px 9px;
+    }
+    .scope-channel { display: none; }
+    .scope-measure,
+    .scope-controls { display: none; }
+
+    .mission-hud {
+        bottom: 14px;
+        left: 14px;
+        padding: 6px 10px 6px 6px;
+        gap: 8px;
+        font-size: 9.5px;
+    }
+    .mission-radar-wrap { width: 52px; height: 52px; }
+    #mission-radar { width: 52px; height: 52px; }
+    .mission-info { min-width: 84px; }
 }
 
 .hero::before {
@@ -996,6 +1356,10 @@ img {
     transform: translateY(-4px);
 }
 
+.project-card.project-collapsible {
+    cursor: pointer;
+}
+
 .project-status {
     display: inline-flex;
     align-items: center;
@@ -1037,12 +1401,41 @@ img {
     color: var(--text-soft);
     line-height: 1.7;
     margin-bottom: 22px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+}
+
+.project-card.open .project-desc {
+    display: block;
+    overflow: visible;
 }
 
 .project-block {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+    padding-top: 0;
+    border-top-color: transparent;
+    transform: translateY(-6px);
+    transition:
+        max-height 0.35s var(--ease),
+        opacity 0.25s var(--ease),
+        transform 0.25s var(--ease),
+        margin 0.25s var(--ease),
+        padding 0.25s var(--ease),
+        border-color 0.25s var(--ease);
+}
+
+.project-card.open .project-block {
+    max-height: 1400px;
+    opacity: 1;
     margin-bottom: 18px;
     padding-top: 16px;
     border-top: 1px solid var(--border);
+    transform: translateY(0);
 }
 
 .project-block h4 {
@@ -1059,6 +1452,54 @@ img {
     font-size: 14px;
     color: var(--text-soft);
     line-height: 1.65;
+}
+
+.project-media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.project-media-item {
+    margin: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.project-media-item img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+}
+
+.project-media-item figcaption {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    line-height: 1.5;
+}
+
+.project-toggle {
+    margin-top: 4px;
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-soft);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 8px 12px;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.project-toggle:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
 }
 
 .project-tags {
@@ -1422,6 +1863,10 @@ img {
 
     .project-title {
         padding-right: 0;
+    }
+
+    .project-media-grid {
+        grid-template-columns: 1fr;
     }
 
     .timeline {

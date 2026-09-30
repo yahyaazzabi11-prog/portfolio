@@ -3,10 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Yahya AZZABI - Élève ingénieur ENIB spécialisé en électronique, systèmes embarqués et traitement du signal. Recherche alternance septembre 2026.">
+    <meta name="description" content="Yahya AZZABI - Élève ingénieur ENIB 4A, spécialité systèmes embarqués, IA et logiciel embarqué. Recherche stage assistant ingénieur (S8) de 4 à 6 mois à partir de février 2027.">
     <meta name="author" content="Yahya AZZABI">
-    <meta name="keywords" content="ingénieur, embarqué, STM32, électronique, ENIB, alternance, Brest">
+    <meta name="keywords" content="ingénieur, embarqué, STM32, FreeRTOS, ROS2, CAN, Qt, OpenCV, ENIB, stage, S8, Brest, France">
     <title>Yahya AZZABI — Élève ingénieur · Systèmes embarqués</title>
+
+    <!-- Favicon + icônes -->
+    <link rel="icon" type="image/jpeg" href="logo-YA.jpg">
+    <link rel="apple-touch-icon" href="logo-YA.jpg">
+
+    <!-- Open Graph : aperçu lors du partage (LinkedIn, WhatsApp, Discord…) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yahya AZZABI — Élève ingénieur · Systèmes embarqués">
+    <meta property="og:description" content="Élève ingénieur ENIB 4A · Systèmes embarqués, IA & logiciel embarqué. Recherche stage assistant ingénieur (S8) 4–6 mois à partir de février 2027.">
+    <meta property="og:image" content="logo-YA.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yahya AZZABI — Élève ingénieur · Systèmes embarqués">
+    <meta name="twitter:description" content="Élève ingénieur ENIB 4A · Systèmes embarqués. Stage S8 · Février 2027.">
+    <meta name="twitter:image" content="logo-YA.jpg">
+
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +34,9 @@
          ============================================ -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>
-                <span class="logo-text">YA</span>
-                <span class="logo-bracket">/&gt;</span>
+            <a href="#hero" class="nav-logo" aria-label="Yahya AZZABI — Retour à l'accueil">
+                <img src="logo-YA.jpg" alt="YA" class="nav-logo-img">
+                <span class="nav-logo-name">Yahya AZZABI</span>
             </a>
 
             <ul class="nav-menu" id="nav-menu">
@@ -60,14 +74,37 @@
          Section Hero
          ============================================ -->
     <section class="hero" id="hero">
-        <!-- Grille de fond inspirée d'un schéma électronique -->
-        <div class="hero-grid" aria-hidden="true"></div>
+        <!-- ==== Agent robotique autonome — LIDAR + navigation ==== -->
+        <div class="hero-scope" aria-hidden="true">
+            <canvas class="scope-canvas" id="scope-canvas"></canvas>
+
+            <!-- HUD : statut agent en haut-gauche -->
+            <div class="scope-status">
+                <span class="scope-led" id="scope-led" title="Statut agent"></span>
+                <span class="scope-status-text">AGENT Y-1</span>
+                <span class="scope-channel" id="scope-mode-label">MODE: AUTO · LIDAR 120°</span>
+            </div>
+
+            <!-- HUD : télémétrie en haut-droite -->
+            <div class="scope-measure">
+                <div class="scope-measure-title">◈ TELEMETRY</div>
+                <div class="scope-measure-row"><span>POS</span><span id="scope-pos">(0, 0)</span></div>
+                <div class="scope-measure-row"><span>HDG</span><span id="scope-hdg">0°</span></div>
+                <div class="scope-measure-row"><span>VEL</span><span id="scope-vel">0.00 m/s</span></div>
+                <div class="scope-measure-row"><span>OBST</span><span id="scope-obst">0 detected</span></div>
+            </div>
+
+            <!-- Hint interaction en bas-gauche -->
+            <div class="scope-controls">
+                <span class="scope-hint">◉ CLICK ANYWHERE — SET WAYPOINT</span>
+            </div>
+        </div>
 
         <div class="container hero-container">
             <div class="hero-content">
                 <div class="hero-status">
                     <span class="status-dot"></span>
-                    <span class="status-text">Disponible — Alternance · Septembre 2026</span>
+                    <span class="status-text">Disponible — Stage S8 · Février 2027 · 4 à 6 mois</span>
                 </div>
 
                 <h1 class="hero-title">
@@ -75,22 +112,24 @@
                 </h1>
 
                 <p class="hero-subtitle">
-                    Élève ingénieur · ENIB
+                    Élève ingénieur 4A · ENIB — Systèmes embarqués
                 </p>
 
                 <p class="hero-tags">
-                    <span>Électronique</span>
-                    <span class="dot">·</span>
                     <span>Systèmes embarqués</span>
                     <span class="dot">·</span>
-                    <span>Traitement du signal</span>
+                    <span>IA &amp; logiciel embarqué</span>
+                    <span class="dot">·</span>
+                    <span>Électronique</span>
                 </p>
 
                 <p class="hero-description">
-                    Je travaille sur des microcontrôleurs STM32, j'écris du C/C++ pour des systèmes
-                    temps réel, et je m'intéresse particulièrement à tout ce qui se trouve à la
-                    frontière entre le matériel et le logiciel. Je suis en première année à l'ENIB
-                    et je cherche un contrat d'apprentissage de 2 ans à partir de septembre 2026.
+                    Je travaille sur des microcontrôleurs STM32 (Cortex-M3/M4) sous FreeRTOS,
+                    j'écris du C/C++ pour des systèmes temps réel, et je conçois des chaînes
+                    complètes du capteur à l'IHM : bus CAN, ROS2, MQTT, Qt/OpenGL, OpenCV.
+                    Je suis en 4ᵉ année à l'ENIB (parcours FISE) et je cherche un stage
+                    assistant ingénieur (S8) de 4 à 6 mois à partir de février 2027,
+                    mobile dans toute la France.
                 </p>
 
                 <div class="hero-actions">
@@ -123,9 +162,9 @@
                 <pre class="card-code"><span class="code-comment">// Profil candidat</span>
 <span class="code-keyword">struct</span> <span class="code-type">Engineer</span> {
   <span class="code-type">char</span>* name      = <span class="code-string">"Yahya AZZABI"</span>;
-  <span class="code-type">char</span>* school    = <span class="code-string">"ENIB Brest"</span>;
-  <span class="code-type">char</span>* focus     = <span class="code-string">"Embedded"</span>;
-  <span class="code-type">int</span>   age       = <span class="code-num">20</span>;
+  <span class="code-type">char</span>* school    = <span class="code-string">"ENIB Brest · 4A FISE"</span>;
+  <span class="code-type">char</span>* focus     = <span class="code-string">"Embedded / RTOS"</span>;
+  <span class="code-type">char</span>* seeking   = <span class="code-string">"Internship S8 · Feb 2027"</span>;
   <span class="code-type">bool</span>  available = <span class="code-num">true</span>;
 };</pre>
                 <div class="card-footer">
@@ -153,25 +192,26 @@
             <div class="about-grid">
                 <div class="about-text">
                     <p>
-                        Je m'appelle Yahya, j'ai 20 ans et je suis arrivé à Brest en septembre 2025
-                        pour intégrer l'ENIB après deux années de DUT Génie Électrique à Casablanca.
-                        J'ai été admis au parcours FISEA (formation initiale puis apprentissage) à
-                        l'issue du premier semestre, parmi les onze étudiants sélectionnés sur la promo.
+                        Je m'appelle Yahya, je suis élève ingénieur en 4ᵉ année à l'ENIB (Brest),
+                        parcours FISE — spécialité systèmes embarqués, IA et logiciel embarqué.
+                        J'ai rejoint l'école après deux années de DUT Génie Électrique à
+                        Casablanca (mention Bien).
                     </p>
                     <p>
-                        Ce qui m'attire dans les systèmes embarqués, c'est ce moment précis où quelques
-                        lignes de code écrites sur un PC se traduisent par une réaction concrète dans
-                        le monde physique : un capteur qui transmet une mesure, un buzzer qui se
-                        déclenche, une LED qui répond à une interruption. C'est cette continuité entre
-                        le logiciel et le matériel — et la rigueur qu'elle impose — qui m'intéresse au
-                        quotidien.
+                        Ce qui m'attire dans l'embarqué, c'est ce moment précis où quelques lignes
+                        de C écrites sur un PC se traduisent par une réaction concrète dans le
+                        monde physique : un capteur qui remonte une mesure sur bus CAN, une tâche
+                        FreeRTOS qui respecte son échéance, un moteur asservi par PWM, une image
+                        traitée par OpenCV puis renvoyée à un IHM Qt. C'est cette continuité entre
+                        le logiciel et le matériel — et la rigueur qu'elle impose — qui
+                        m'intéresse au quotidien.
                     </p>
                     <p>
-                        Je cherche aujourd'hui un contrat d'apprentissage de 2 ans à partir de
-                        septembre 2026, en électronique, systèmes embarqués ou logiciel embarqué. 
-                        Mon objectif : approfondir mes compétences en environnement industriel,
-                        idéalement sur des projets STM32 ou ARM Cortex, et contribuer concrètement
-                        aux développements d'une équipe.
+                        Je cherche aujourd'hui un stage assistant ingénieur (S8) de 4 à 6 mois
+                        à partir de février 2027, en systèmes embarqués, logiciel embarqué ou
+                        électronique. Mon objectif : contribuer à des développements industriels
+                        concrets, idéalement autour de STM32/ARM Cortex, RTOS ou traitement du
+                        signal. Je suis mobile dans toute la France.
                     </p>
                 </div>
 
@@ -181,24 +221,28 @@
                         <div class="fact-value">Plouzané, Brest</div>
                     </div>
                     <div class="fact">
+                        <div class="fact-label">Mobilité</div>
+                        <div class="fact-value">Toute la France</div>
+                    </div>
+                    <div class="fact">
                         <div class="fact-label">École</div>
                         <div class="fact-value">ENIB — INP Bretagne</div>
                     </div>
                     <div class="fact">
                         <div class="fact-label">Parcours</div>
-                        <div class="fact-value">FISEA · ITII Bretagne</div>
+                        <div class="fact-value">FISE · 4A · S7 en cours</div>
                     </div>
                     <div class="fact">
                         <div class="fact-label">Recherche</div>
-                        <div class="fact-value">Alternance 2 ans</div>
+                        <div class="fact-value">Stage S8 · 4–6 mois</div>
                     </div>
                     <div class="fact">
                         <div class="fact-label">Démarrage</div>
-                        <div class="fact-value">Septembre 2026</div>
+                        <div class="fact-value">Février 2027</div>
                     </div>
                     <div class="fact">
                         <div class="fact-label">Langues</div>
-                        <div class="fact-value">FR · AR · EN</div>
+                        <div class="fact-value">AR · FR · EN (tech)</div>
                     </div>
                 </aside>
             </div>
@@ -221,23 +265,6 @@
                 <div class="skill-category">
                     <div class="skill-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="16 18 22 12 16 6"/>
-                            <polyline points="8 6 2 12 8 18"/>
-                        </svg>
-                    </div>
-                    <h3 class="skill-title">Programmation</h3>
-                    <ul class="skill-list">
-                        <li>C / C++</li>
-                        <li>Python</li>
-                        <li>Java</li>
-                        <li>SQL</li>
-                        <li><span class="skill-note">notions</span> Rust</li>
-                    </ul>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="4" y="4" width="16" height="16" rx="2"/>
                             <rect x="9" y="9" width="6" height="6"/>
                             <line x1="9" y1="2" x2="9" y2="4"/>
@@ -250,29 +277,87 @@
                             <line x1="2" y1="14" x2="4" y2="14"/>
                         </svg>
                     </div>
-                    <h3 class="skill-title">Systèmes embarqués</h3>
+                    <h3 class="skill-title">Embarqué &amp; temps réel</h3>
                     <ul class="skill-list">
-                        <li>STM32</li>
-                        <li>UART · I2C · SPI · CAN</li>
-                        <li>ARM Cortex</li>
-                        <li>Machines à états</li>
-                        <li>Interruptions matérielles</li>
-                        <li><span class="skill-note">notions</span> RTOS</li>
+                        <li>C sur STM32 (Cortex-M3 / M4)</li>
+                        <li>FreeRTOS — tâches, sémaphores, queues</li>
+                        <li>HAL · CubeIDE · MPLAB X</li>
+                        <li>IRQ · Timers · DMA · PWM</li>
+                        <li>Asservissements PI</li>
+                        <li>Assembleur ARM</li>
                     </ul>
                 </div>
 
                 <div class="skill-category">
                     <div class="skill-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/>
+                            <path d="M5 12h14M5 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM23 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/>
+                            <path d="M12 5v14M12 5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM12 23a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
                         </svg>
                     </div>
-                    <h3 class="skill-title">Traitement du signal</h3>
+                    <h3 class="skill-title">Bus &amp; communications</h3>
                     <ul class="skill-list">
+                        <li>UART · SPI · I2C</li>
+                        <li>CAN (transceiver, filtres ID, IRQ RX)</li>
+                        <li>ROS2 / micro-ROS</li>
+                        <li>MQTT (broker Mosquitto)</li>
+                        <li>Sockets TCP / UDP</li>
+                        <li>Bluetooth · ZigBee</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3 class="skill-title">Langages &amp; POO</h3>
+                    <ul class="skill-list">
+                        <li>C · C++</li>
+                        <li>Java (POO, UML)</li>
+                        <li>Python</li>
+                        <li>MATLAB / Simulink</li>
+                        <li>VHDL</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3 class="skill-title">IHM, vision &amp; signal</h3>
+                    <ul class="skill-list">
+                        <li>Qt / C++</li>
+                        <li>OpenGL 3D</li>
+                        <li>OpenCV — traitement d'image</li>
+                        <li>Filtres FIR / IIR</li>
                         <li>Analyse spectrale (TF, TZ)</li>
-                        <li>Corrélation de signaux</li>
-                        <li>Modulation / démodulation</li>
-                        <li>Traitement numérique</li>
+                        <li>Scripts de test Python</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 2h6l5 5v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7l5-5z"/>
+                            <path d="M14 2v6h6M10 12h.01M14 12h.01M10 16h.01M14 16h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="skill-title">Électronique</h3>
+                    <ul class="skill-list">
+                        <li>Analogique / numérique</li>
+                        <li>Instrumentation</li>
+                        <li>CAO — schéma &amp; routage PCB</li>
+                        <li>Capteurs &amp; interfaçage µC</li>
+                        <li>Convertisseurs statiques</li>
+                        <li>Commande moteur (vectorielle)</li>
                     </ul>
                 </div>
 
@@ -282,14 +367,14 @@
                             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
                         </svg>
                     </div>
-                    <h3 class="skill-title">Outils & environnement</h3>
+                    <h3 class="skill-title">Outils &amp; méthodes</h3>
                     <ul class="skill-list">
-                        <li>Git / GitLab · Linux</li>
-                        <li>MATLAB · Simulink</li>
-                        <li>LTspice · Proteus 8</li>
-                        <li>VHDL · LabVIEW</li>
-                        <li>Catia V5</li>
-                        <li>Debug embarqué</li>
+                        <li>GCC · GDB · Debug JTAG</li>
+                        <li>Compilation croisée</li>
+                        <li>Linux / shell</li>
+                        <li>Git · GitLab</li>
+                        <li>KiCad · Proteus 8 · LTspice</li>
+                        <li>Scilab · LabVIEW</li>
                     </ul>
                 </div>
 
@@ -316,12 +401,12 @@
                     </div>
                     <div class="timeline-content">
                         <span class="timeline-date">Septembre 2025 — en cours</span>
-                        <h3 class="timeline-title">Diplôme d'ingénieur généraliste (FISEA)</h3>
+                        <h3 class="timeline-title">Diplôme d'ingénieur — Systèmes embarqués (FISE)</h3>
                         <p class="timeline-sub">ENIB — École Nationale d'Ingénieurs de Brest · INP Bretagne</p>
                         <ul class="timeline-points">
-                            <li>Formation pluridisciplinaire orientée électronique, informatique et mécatronique</li>
-                            <li>Première année en statut étudiant, puis apprentissage (FISEA), en partenariat avec l'ITII Bretagne</li>
-                            <li>Admis au parcours FISEA à l'issue du premier semestre — 3<sup>e</sup> sur 11</li>
+                            <li>Spécialité systèmes embarqués, IA et logiciel embarqué</li>
+                            <li>C sur ARM Cortex-M (MIP), FreeRTOS, bus de terrain, IHM, tests sur Nucleo (JTAG / GDB)</li>
+                            <li>S7 en cours : SED (réseau de capteurs CAN, robot ROS2 / micro-ROS) ; ACE (chaîne d'instrumentation, firmware, IHM, DMA plutôt que polling)</li>
                         </ul>
                     </div>
                 </article>
@@ -333,9 +418,9 @@
                     <div class="timeline-content">
                         <span class="timeline-date">2023 — 2025</span>
                         <h3 class="timeline-title">DUT Génie Électrique — Électronique et Informatique Industrielle</h3>
-                        <p class="timeline-sub">ESTC · Université Hassan II — Casablanca, Maroc</p>
+                        <p class="timeline-sub">ESTC · Université Hassan II (UH2C) — Casablanca, Maroc</p>
                         <ul class="timeline-points">
-                            <li>Électronique analogique &amp; numérique, systèmes automatisés, réseaux électriques</li>
+                            <li>Microcontrôleurs, programmation embarquée, électronique numérique, instrumentation</li>
                             <li>Mention Bien</li>
                         </ul>
                     </div>
@@ -375,61 +460,65 @@
                 <article class="exp-card">
                     <header class="exp-header">
                         <div>
-                            <h3 class="exp-title">Stage technique — ONCF</h3>
-                            <p class="exp-company">Office National des Chemins de Fer · Casablanca</p>
+                            <h3 class="exp-title">Stage technique — Validation d'équipements critiques</h3>
+                            <p class="exp-company">ONCF — Office National des Chemins de Fer · Casablanca, Maroc</p>
                         </div>
-                        <span class="exp-date">Avril — Juin 2025</span>
+                        <span class="exp-date">Mars — Juillet 2025</span>
                     </header>
 
                     <h4 class="exp-subhead">Missions</h4>
                     <ul class="exp-list">
-                        <li>Paramétrage et analyse de relais numériques SEPCOS dans des sous-stations 25 kV</li>
-                        <li>Exploitation de signaux pour l'identification de défauts en contexte quasi temps réel</li>
+                        <li>Configuration et essais de relais de protection sur installations ferroviaires critiques (sous-stations 25 kV)</li>
+                        <li>Paramétrage et analyse de relais numériques (SEPCOS) — exploitation de signaux pour identifier les défauts</li>
+                        <li>Diagnostic à partir de données techniques ; rédaction de procédures de validation et de maintenance</li>
                         <li>Mise en service d'équipements de protection</li>
-                        <li>Rédaction de fiches de réglage intégrant des contraintes de fiabilité et de latence</li>
                     </ul>
 
                     <h4 class="exp-subhead">Compétences acquises</h4>
                     <p class="exp-text">
-                        Analyse de signaux en environnement industriel haute tension, lecture et
-                        paramétrage de protections numériques, rédaction de documentation technique
-                        normée.
+                        Analyse de signaux en environnement industriel haute tension, paramétrage
+                        de protections numériques, rédaction de documentation technique normée,
+                        travail sur installations critiques avec contraintes de fiabilité.
                     </p>
 
                     <div class="exp-tags">
-                        <span>Relais numériques</span>
+                        <span>Relais de protection</span>
                         <span>SEPCOS</span>
                         <span>25 kV</span>
                         <span>Analyse signaux</span>
+                        <span>Procédures</span>
                     </div>
                 </article>
 
                 <article class="exp-card">
                     <header class="exp-header">
                         <div>
-                            <h3 class="exp-title">Stage d'initiation — ONEE</h3>
-                            <p class="exp-company">Office National de l'Électricité et de l'Eau Potable · Casablanca</p>
+                            <h3 class="exp-title">Stage d'initiation — Électronique numérique &amp; documentation</h3>
+                            <p class="exp-company">ONEE — Office National de l'Électricité et de l'Eau Potable · Casablanca, Maroc</p>
                         </div>
-                        <span class="exp-date">Juillet — Août 2024</span>
+                        <span class="exp-date">Avril — Août 2024</span>
                     </header>
 
                     <h4 class="exp-subhead">Missions</h4>
                     <ul class="exp-list">
+                        <li>Validation de cartes / systèmes numériques par mesures</li>
                         <li>Diagnostic de pannes sur réseaux 20 kV via mesures terrain</li>
                         <li>Analyse de signaux et de courbes de défaut</li>
-                        <li>Participation à la maintenance et à l'exploitation des données techniques</li>
+                        <li>Contribution à la documentation technique</li>
                     </ul>
 
                     <h4 class="exp-subhead">Compétences acquises</h4>
                     <p class="exp-text">
-                        Premier contact avec un environnement industriel : mesures terrain, lecture
-                        de courbes de défaut, suivi d'équipements électriques en exploitation.
+                        Premier contact avec un environnement industriel : mesures sur cartes
+                        numériques, lecture de courbes de défaut, suivi d'équipements électriques
+                        en exploitation, rédaction technique.
                     </p>
 
                     <div class="exp-tags">
+                        <span>Cartes numériques</span>
                         <span>Réseaux 20 kV</span>
-                        <span>Mesures terrain</span>
-                        <span>Maintenance</span>
+                        <span>Mesures</span>
+                        <span>Documentation</span>
                     </div>
                 </article>
 
@@ -450,23 +539,289 @@
 
             <div class="projects-grid">
 
-                <!-- Projet 1 : Station météo -->
+                <!-- Projet 1 : Robot mobile multiprocesseurs (S7 - phare) -->
                 <article class="project-card">
                     <div class="project-status">
                         <span class="status-dot pulse"></span>
-                        <span>En cours</span>
+                        <span>S7 · En cours</span>
                     </div>
 
                     <div class="project-id">PRJ_01</div>
 
-                    <h3 class="project-title">Station météo embarquée — STM32</h3>
+                    <h3 class="project-title">Robot mobile multiprocesseurs — C/ARM, FreeRTOS, ROS2</h3>
 
                     <p class="project-desc">
-                        Conception d'un système embarqué autour d'un STM32F411 et d'un capteur
-                        environnemental BMP280, capable de mesurer pression, température et altitude
-                        avec une précision de ±0,5 °C. Les données sont transmises en UART à
-                        1 Hz et structurées via une architecture logicielle modulaire (acquisition,
-                        traitement, affichage).
+                        Architecture 3 processeurs : STM32F411 (Cortex-M4) + Raspberry Pi + PC.
+                        Firmware C sous FreeRTOS (tâches, sémaphores, queues), asservissement
+                        PWM/codeurs avec régulation PI, capteurs de distance et affichage LCD.
+                        Le Pi assure le traitement d'image OpenCV et le flux vidéo, la
+                        communication inter-cartes passe par ROS2 / micro-ROS (topics pub/sub).
+                        IHM PC en Qt/C++ avec 3 modes de navigation : manuel (évitement),
+                        aléatoire, tracking d'une cible couleur.
+                    </p>
+
+                    <div class="project-block">
+                        <h4>Visuels du projet</h4>
+                        <div class="project-media-grid">
+                            <figure class="project-media-item">
+                                <img src="assets/robot-ros2-architecture.png" alt="Architecture robot ROS2 avec STM32, Raspberry Pi et capteurs" loading="lazy">
+                                <figcaption>Schéma d'architecture (STM32 + RPi + capteurs + liaisons).</figcaption>
+                            </figure>
+                            <figure class="project-media-item">
+                                <img src="assets/robot-ros2-photo.jpg" alt="Prototype réel du robot mobile ROS2" loading="lazy">
+                                <figcaption>Prototype réel du robot développé en projet S7.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Technologies</h4>
+                        <div class="project-tags">
+                            <span>STM32F411</span>
+                            <span>Cortex-M4</span>
+                            <span>FreeRTOS</span>
+                            <span>ROS2 / micro-ROS</span>
+                            <span>Raspberry Pi</span>
+                            <span>OpenCV</span>
+                            <span>Qt / C++</span>
+                            <span>PI · PWM</span>
+                            <span>Debug JTAG / GDB</span>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Difficultés rencontrées</h4>
+                        <p>
+                            Synchroniser trois niveaux hétérogènes (µC temps réel, Linux embarqué,
+                            IHM PC) avec des contraintes de latence différentes, tout en gardant
+                            un asservissement stable et un tracking couleur fiable en conditions
+                            variables d'éclairage.
+                        </p>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Compétences développées</h4>
+                        <p>
+                            Architecture multiprocesseurs, programmation temps réel sous FreeRTOS,
+                            intégration ROS2 / micro-ROS, vision par ordinateur, debug embarqué
+                            JTAG/GDB, conception d'IHM Qt/C++.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Projet 2 : Réseau de capteurs CAN (S7) -->
+                <article class="project-card">
+                    <div class="project-status">
+                        <span class="status-dot pulse"></span>
+                        <span>S7 · En cours</span>
+                    </div>
+
+                    <div class="project-id">PRJ_02</div>
+
+                    <h3 class="project-title">Réseau de capteurs — bus CAN, 3 nœuds ARM, IHM Qt</h3>
+
+                    <p class="project-desc">
+                        Trois cartes Nucleo F103 (Cortex-M3) reliées sur bus CAN via des
+                        transceivers SN65HVD251, avec HAL, filtres d'ID et interruptions RX.
+                        Remontée des mesures vers un PC hôte. Nœuds instrumentés :
+                        servomoteur Dynamixel et anémomètre SOMFY (timer capture) ;
+                        capteurs VL6180X, LPS22HB, HTS221 (I2C) ; centrale inertielle
+                        MPU9250 (I2C). IHM Qt/C++ pour le décodage des trames, un tableau
+                        de bord multi-capteurs et une visualisation 3D OpenGL de l'IMU.
+                    </p>
+
+                    <div class="project-block">
+                        <h4>Visuels du projet</h4>
+                        <div class="project-media-grid">
+                            <figure class="project-media-item">
+                                <img src="assets/sensor-network-architecture.png" alt="Architecture du projet réseau de capteurs sur bus CAN avec nœuds STM32" loading="lazy">
+                                <figcaption>Architecture du réseau de capteurs (CAN + nœuds STM32 + capteurs).</figcaption>
+                            </figure>
+                            <figure class="project-media-item">
+                                <img src="assets/sensor-network-setup.jpg" alt="Montage réel du projet réseau de capteurs sur table de test" loading="lazy">
+                                <figcaption>Montage réel des cartes et capteurs sur banc de test.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Technologies</h4>
+                        <div class="project-tags">
+                            <span>Nucleo F103</span>
+                            <span>Cortex-M3</span>
+                            <span>CAN</span>
+                            <span>SN65HVD251</span>
+                            <span>I2C</span>
+                            <span>HAL</span>
+                            <span>Qt / C++</span>
+                            <span>OpenGL 3D</span>
+                            <span>Dynamixel</span>
+                            <span>MPU9250</span>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Difficultés rencontrées</h4>
+                        <p>
+                            Fiabiliser la réception CAN par IRQ avec filtrage d'ID, gérer plusieurs
+                            capteurs I2C sur un même nœud sans blocage, et concevoir une IHM Qt
+                            capable de décoder toutes les trames en temps réel et de rendre l'IMU
+                            en 3D de façon fluide.
+                        </p>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Compétences développées</h4>
+                        <p>
+                            Maîtrise du bus CAN (transceiver, filtres, IRQ), intégration
+                            multi-capteurs I2C, développement d'IHM industrielle Qt/C++,
+                            visualisation 3D OpenGL, architecture de réseau distribué.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Projet 3 : Instrumentation embarquée (S7) -->
+                <article class="project-card">
+                    <div class="project-status">
+                        <span class="status-dot pulse"></span>
+                        <span>S7 · En cours</span>
+                    </div>
+
+                    <div class="project-id">PRJ_03</div>
+
+                    <h3 class="project-title">Instrumentation embarquée — carte d'acquisition maison, mesure vs modèle</h3>
+
+                    <p class="project-desc">
+                        Conception complète d'une carte d'acquisition : schéma, routage PCB,
+                        soudure et test. Firmware C sur microcontrôleur, entièrement piloté
+                        par IRQ et DMA (pas de polling). IHM PC pour visualiser les mesures,
+                        les comparer au modèle théorique et justifier les écarts. Mini-projet
+                        associé : commande vectorielle d'un moteur synchrone, simulée puis
+                        déployée sur cible.
+                    </p>
+
+                    <div class="project-block">
+                        <h4>Technologies</h4>
+                        <div class="project-tags">
+                            <span>C embarqué</span>
+                            <span>DMA · IRQ</span>
+                            <span>KiCad</span>
+                            <span>Routage PCB</span>
+                            <span>Commande vectorielle</span>
+                            <span>Moteur synchrone</span>
+                            <span>MATLAB / Simulink</span>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Difficultés rencontrées</h4>
+                        <p>
+                            Concevoir une chaîne d'acquisition cohérente du capteur jusqu'à l'IHM
+                            en évitant totalement le polling, dimensionner le routage pour la
+                            précision analogique, et faire correspondre les mesures réelles au
+                            modèle simulé.
+                        </p>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Compétences développées</h4>
+                        <p>
+                            Conception PCB complète (schéma → routage → soudure → test),
+                            programmation embarquée orientée IRQ/DMA, comparaison mesure/modèle,
+                            commande vectorielle de moteur.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Projet 4 : Robot MQTT + intrusion GSM -->
+                <article class="project-card">
+                    <div class="project-status">
+                        <span>Avril 2026 · Terminé</span>
+                    </div>
+
+                    <div class="project-id">PRJ_04</div>
+
+                    <h3 class="project-title">Robot autonome MQTT &amp; détection d'intrusion GSM</h3>
+
+                    <p class="project-desc">
+                        Deux systèmes embarqués intégrés. D'abord un robot Fischertechnik
+                        TXT 4.0 basé sur STM32MP157 (Cortex-A7 sous Linux + Cortex-M4) :
+                        supervision distante via MQTT (broker Mosquitto), IHM Python,
+                        algorithmes de comportement autonome, évitement d'obstacles, et
+                        établissement d'un modèle mécanique pour prédire le mouvement du
+                        robot. Ensuite un système de détection d'intrusion : firmware C
+                        (PIR, LCD, module GSM) avec interruptions, envoi automatique de
+                        SMS et tests sur plusieurs scénarios (temps de réponse &lt; 3 s).
+                    </p>
+
+                    <div class="project-block">
+                        <h4>Visuels du projet</h4>
+                        <div class="project-media-grid">
+                            <figure class="project-media-item">
+                                <img src="assets/robot-mqtt-architecture.jpg" alt="Architecture mécanique de robot Fischertechnik" loading="lazy">
+                                <figcaption>Configurations mécaniques testées pour le robot.</figcaption>
+                            </figure>
+                            <figure class="project-media-item">
+                                <img src="assets/robot-mqtt-broker.png" alt="Architecture MQTT avec broker Mosquitto entre PC et robot" loading="lazy">
+                                <figcaption>Communication MQTT (publish/subscribe) via Mosquitto.</figcaption>
+                            </figure>
+                            <figure class="project-media-item">
+                                <img src="assets/robot-mqtt-stm32mp157.png" alt="Schéma matériel STM32MP157 et interfaçage actionneurs capteurs" loading="lazy">
+                                <figcaption>Intégration matérielle autour du STM32MP157 (Cortex-A7 + Cortex-M4).</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Technologies</h4>
+                        <div class="project-tags">
+                            <span>STM32MP157</span>
+                            <span>Cortex-A7 · Linux</span>
+                            <span>Cortex-M4</span>
+                            <span>MQTT · Mosquitto</span>
+                            <span>Python (IHM)</span>
+                            <span>Modèle mécanique</span>
+                            <span>PIR · GSM · LCD</span>
+                            <span>IRQ</span>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Difficultés rencontrées</h4>
+                        <p>
+                            Faire cohabiter proprement les deux cœurs Linux + M4 du STM32MP157,
+                            fiabiliser la supervision MQTT en cas de perte réseau, et garantir
+                            un envoi GSM sous 3 secondes dans tous les scénarios testés.
+                        </p>
+                    </div>
+
+                    <div class="project-block">
+                        <h4>Compétences développées</h4>
+                        <p>
+                            Développement sur SoC hétérogène Linux/µC, communication MQTT,
+                            IHM Python, machines à états sous contraintes temps réel,
+                            intégration multi-périphériques.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Projet 5 : Station météo STM32 -->
+                <article class="project-card">
+                    <div class="project-status">
+                        <span>Juin 2026 · Terminé</span>
+                    </div>
+
+                    <div class="project-id">PRJ_05</div>
+
+                    <h3 class="project-title">Station météo STM32 — multi-protocoles, tests Python</h3>
+
+                    <p class="project-desc">
+                        Firmware C sur STM32F411 pour lire un capteur BMP280 (I2C) et
+                        transmettre les mesures sur trois liaisons différentes : UART,
+                        Bluetooth et ZigBee. Précision mesurée de ±0,5 °C. Scripts Python
+                        côté PC pour automatiser l'acquisition, comparer les liaisons entre
+                        elles et documenter les résultats. Architecture modulaire :
+                        acquisition → traitement → transmission.
                     </p>
 
                     <div class="project-block">
@@ -476,125 +831,29 @@
                             <span>BMP280</span>
                             <span>I2C</span>
                             <span>UART</span>
-                            <span>C</span>
-                        </div>
-                    </div>
-
-                    <div class="project-block">
-                        <h4>Difficultés rencontrées</h4>
-                        <p>
-                            Mise en place de la communication I2C avec un capteur dont les registres
-                            de calibration nécessitent une compensation logicielle non triviale, et
-                            structuration du code pour rester lisible quand le projet grossit.
-                        </p>
-                    </div>
-
-                    <div class="project-block">
-                        <h4>Compétences développées</h4>
-                        <p>
-                            Lecture de datasheet, gestion de bus I2C, conception d'une architecture
-                            modulaire en C, transmission UART en temps réel, structuration du flux
-                            acquisition → traitement → affichage.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- Projet 2 : Détection d'intrusion -->
-                <article class="project-card">
-                    <div class="project-status">
-                        <span>Terminé · 16/20</span>
-                    </div>
-
-                    <div class="project-id">PRJ_02</div>
-
-                    <h3 class="project-title">Système de détection d'intrusion — PIR + GSM</h3>
-
-                    <p class="project-desc">
-                        Système embarqué complet basé sur la chaîne PIR → microcontrôleur → buzzer,
-                        LCD et module GSM, avec un temps de réponse mesuré inférieur à 3 secondes.
-                        Implémentation en C avec interruptions matérielles et machine à états pour
-                        garantir un comportement réactif en contraintes temps réel.
-                        Projet présenté en évaluation finale.
-                    </p>
-
-                    <div class="project-block">
-                        <h4>Technologies</h4>
-                        <div class="project-tags">
-                            <span>Microcontrôleur</span>
-                            <span>Capteur PIR</span>
-                            <span>Module GSM</span>
-                            <span>LCD</span>
-                            <span>C</span>
-                            <span>Interruptions</span>
-                        </div>
-                    </div>
-
-                    <div class="project-block">
-                        <h4>Difficultés rencontrées</h4>
-                        <p>
-                            Gérer proprement les transitions de la machine à états sans bloquer la
-                            boucle principale, et fiabiliser le déclenchement du GSM tout en
-                            respectant la contrainte de réponse &lt; 3 s.
-                        </p>
-                    </div>
-
-                    <div class="project-block">
-                        <h4>Compétences développées</h4>
-                        <p>
-                            Conception d'une machine à états en C, utilisation des interruptions
-                            matérielles, intégration multi-périphériques, vérification de
-                            contraintes temps réel sur cible.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- Projet 3 : Travaux académiques -->
-                <article class="project-card">
-                    <div class="project-status">
-                        <span>2024 — 2026</span>
-                    </div>
-
-                    <div class="project-id">PRJ_03</div>
-
-                    <h3 class="project-title">Projets académiques — Signal, FPGA &amp; bases de données</h3>
-
-                    <p class="project-desc">
-                        Ensemble de travaux pratiques et de projets menés en parallèle du cursus,
-                        couvrant l'électronique, les systèmes embarqués et le traitement du signal :
-                        programmation en C, C++, Python et Java, conception de bases de données SQL,
-                        analyse de signaux analogiques et numériques, modulation / démodulation,
-                        manipulation de microcontrôleurs et microprocesseurs, ainsi que conception
-                        en VHDL sur FPGA.
-                    </p>
-
-                    <div class="project-block">
-                        <h4>Technologies</h4>
-                        <div class="project-tags">
-                            <span>C / C++</span>
+                            <span>Bluetooth</span>
+                            <span>ZigBee</span>
+                            <span>Timers · IRQ</span>
                             <span>Python</span>
-                            <span>Java</span>
-                            <span>SQL</span>
-                            <span>VHDL</span>
-                            <span>FPGA</span>
-                            <span>MATLAB</span>
                         </div>
                     </div>
 
                     <div class="project-block">
                         <h4>Difficultés rencontrées</h4>
                         <p>
-                            Passer rapidement d'un environnement à l'autre (logiciel haut niveau,
-                            description matérielle VHDL, simulation MATLAB) sans perdre de cohérence
-                            méthodologique entre les projets.
+                            Compensation logicielle des registres de calibration du BMP280,
+                            gestion de trois canaux de transmission en parallèle, et mise en
+                            place d'un banc de test Python automatisé pour comparer les
+                            performances des liaisons.
                         </p>
                     </div>
 
                     <div class="project-block">
                         <h4>Compétences développées</h4>
                         <p>
-                            Pratique régulière du débogage, de la simulation, et capacité à passer
-                            d'une abstraction logicielle à une description matérielle. Polyvalence
-                            entre langages et outils utilisés en ingénierie électrique.
+                            Lecture de datasheet, gestion multi-protocoles sur STM32,
+                            architecture firmware modulaire, banc de test Python,
+                            documentation technique comparative.
                         </p>
                     </div>
                 </article>
@@ -619,24 +878,29 @@
                 <div class="interest-card">
                     <div class="interest-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>
+                            <rect x="3" y="11" width="18" height="10" rx="2"/>
+                            <circle cx="12" cy="5" r="2"/>
+                            <path d="M12 7v4M8 16h.01M16 16h.01"/>
                         </svg>
                     </div>
-                    <h3>Football</h3>
-                    <p>Sport collectif que je pratique depuis l'enfance — ça m'a appris la communication, l'esprit d'équipe et la gestion du temps.</p>
+                    <h3>Club Technovators — Robotique</h3>
+                    <p>
+                        Oct. 2024 – Avril 2025 · EST Casablanca. Conception et prototypage de
+                        robots en équipe : électronique, firmware embarqué, intégration
+                        mécanique. Participation à des compétitions et démonstrations, entraide
+                        et transfert de compétences entre membres.
+                    </p>
                 </div>
 
                 <div class="interest-card">
                     <div class="interest-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-                            <line x1="3" y1="6" x2="21" y2="6"/>
-                            <path d="M16 10a4 4 0 0 1-8 0"/>
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>
                         </svg>
                     </div>
-                    <h3>Sport &amp; activité physique</h3>
-                    <p>Pratique régulière, en dehors du football. C'est mon équilibre par rapport au temps passé sur les projets techniques.</p>
+                    <h3>Football &amp; sport</h3>
+                    <p>Football depuis l'enfance et activité physique régulière — communication, esprit d'équipe, gestion du temps, et un bon équilibre par rapport aux projets techniques.</p>
                 </div>
 
                 <div class="interest-card">
@@ -647,7 +911,7 @@
                         </svg>
                     </div>
                     <h3>Veille technologique</h3>
-                    <p>Lecture autour des microcontrôleurs, du temps réel et des innovations industrielles — c'est ce qui me donne des idées de projets perso.</p>
+                    <p>Lecture autour des microcontrôleurs, du temps réel, du RTOS et des innovations industrielles — c'est ce qui alimente mes idées de projets perso.</p>
                 </div>
 
             </div>
@@ -669,9 +933,10 @@
                 <div class="contact-intro">
                     <h3>Ouvert aux échanges</h3>
                     <p>
-                        Je suis disponible pour discuter d'un contrat d'apprentissage à partir
-                        de septembre 2026, ou simplement pour échanger autour d'un projet
-                        embarqué. La réponse est généralement rapide.
+                        Je suis disponible pour discuter d'un stage assistant ingénieur (S8) de
+                        4 à 6 mois à partir de février 2027, ou simplement pour échanger autour
+                        d'un projet embarqué. Mobile dans toute la France. La réponse est
+                        généralement rapide.
                     </p>
                 </div>
 
@@ -702,7 +967,7 @@
                         </div>
                     </a>
 
-                    <a href="https://www.linkedin.com/in/yahya-azzabi" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <a href="https://www.linkedin.com/in/yahya-azzabi-85719229b/?isSelfProfile=true" target="_blank" rel="noopener noreferrer" class="contact-card">
                         <div class="contact-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
@@ -713,6 +978,18 @@
                         <div class="contact-info">
                             <span class="contact-label">LinkedIn</span>
                             <span class="contact-value">yahya-azzabi</span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/yahyaazzabi11-prog" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info">
+                            <span class="contact-label">GitHub</span>
+                            <span class="contact-value">yahyaazzabi11-prog</span>
                         </div>
                     </a>
 
@@ -740,13 +1017,25 @@
     <footer class="footer">
         <div class="container footer-container">
             <p class="footer-text">
-                © 2026 Yahya AZZABI — Portfolio · Brest, France
+                © 2026 Yahya AZZABI — Portfolio · Brest, France · Mobile toute France
             </p>
             <p class="footer-meta">
                 Construit en HTML, CSS et JavaScript vanilla.
             </p>
         </div>
     </footer>
+
+    <!-- Mini-radar persistant : suit l'agent Y-1 dans tout le portfolio -->
+    <div class="mission-hud" id="mission-hud" aria-hidden="true">
+        <div class="mission-radar-wrap">
+            <canvas id="mission-radar" width="72" height="72"></canvas>
+        </div>
+        <div class="mission-info">
+            <div class="mission-line"><span class="mission-lbl">SECTOR</span><span class="mission-val" id="mission-sector">HERO</span></div>
+            <div class="mission-line"><span class="mission-lbl">MAP</span><span class="mission-val" id="mission-progress">0%</span></div>
+            <div class="mission-bar"><div class="mission-bar-fill" id="mission-bar-fill"></div></div>
+        </div>
+    </div>
 
     <!-- Bouton retour en haut -->
     <button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
