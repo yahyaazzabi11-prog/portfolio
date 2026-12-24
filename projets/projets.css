@@ -1,0 +1,615 @@
+/* ===========================================================
+   projets/projets.css — Section Projets : grille et fiches
+   =========================================================== */
+
+.bento {
+    --neon: #18e4f7;
+    --card-line: rgba(96, 178, 232, 0.55);
+    width: 100%;
+    max-width: 1536px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+.bento-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-bottom: 26px;
+}
+
+.bento-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+}
+
+.bento-count {
+    padding-top: 0.2em;
+    font-size: 0.58em;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.bento-filters { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.bento-filters button {
+    min-height: 42px;
+    padding: 6px 21px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    border: 1.5px solid var(--text-muted);
+    border-radius: 10px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.bento-filters button:hover { border-color: var(--accent); }
+
+.bento-filters button[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.bento-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+.bento-motion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 4px 14px;
+    font-size: 14px;
+    color: var(--text-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+}
+
+.bento-motion:hover { color: var(--text); border-color: var(--accent); }
+
+
+/* ====== Grille ============================================ */
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 0.9fr 1fr 1fr;
+    grid-template-rows: clamp(226px, 16.1vw, 248px) clamp(226px, 16.1vw, 248px) clamp(290px, 20.3vw, 312px);
+    gap: 15px;
+}
+
+.bento-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    color: #f3f7fa;
+    background: #0a121c;
+    border: 1.5px solid var(--card-line);
+    border-radius: 13px;
+    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.bento-card:hover,
+.bento-card:focus-within {
+    border-color: var(--neon);
+    box-shadow: 0 0 0 1px rgba(24, 228, 247, 0.25), 0 0 34px -10px rgba(24, 228, 247, 0.55);
+}
+
+.bento-card[hidden] { display: none; }
+.is-ros2 { grid-area: 1 / 1 / 3 / 3; }
+.is-can { grid-area: 1 / 3; }
+.is-amf { grid-area: 1 / 4; }
+.is-shunt { grid-area: 2 / 3; }
+.is-mqtt { grid-area: 2 / 4; }
+.is-gsm { grid-area: 3 / 1 / 4 / 3; }
+.is-meteo { grid-area: 3 / 3 / 4 / 5; }
+
+/* Après un filtre : cartes larges, deux par ligne */
+.bento-grid.is-filtered {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: clamp(330px, 26vw, 390px);
+}
+
+.bento-grid.is-filtered .bento-card { grid-area: auto; }
+.bento-grid.is-filtered .bento-card.is-wide { grid-column: 1 / -1; }
+
+.bento-view,
+.bento-view img,
+.bento-view canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.bento-view img { object-fit: cover; }
+.bento-view canvas { opacity: 0; transition: opacity 0.5s; }
+.bento-card.is-live .bento-view canvas { opacity: 1; }
+
+/* Vignettage : garde le titre et les commandes lisibles */
+.bento-view::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, rgba(5, 11, 19, 0.72), rgba(5, 11, 19, 0) 34%),
+        radial-gradient(ellipse 85% 85% at 50% 50%, rgba(5, 11, 19, 0) 60%, rgba(5, 11, 19, 0.6));
+}
+
+/* Le décor passe devant le bas de l'écran, sauf les commandes */
+.bento-name {
+    position: absolute;
+    top: 14px;
+    left: 17px;
+    right: 60px;
+    pointer-events: none;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.bento-name h3 { font-size: clamp(1.35rem, 1.75vw, 1.72rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.is-ros2 .bento-name { top: 15px; left: 25px; }
+.is-ros2 .bento-name h3 { font-size: clamp(1.7rem, 2.5vw, 2.4rem); }
+.bento-name p { font-size: clamp(1rem, 1.4vw, 1.35rem); line-height: 1.4; color: #d3dde4; }
+
+.bento-open {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: #f3f7fa;
+    border-radius: 9px;
+    transition: color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.bento-open:hover { color: var(--neon); background: rgba(24, 228, 247, 0.14); transform: translate(1px, -1px); }
+.bento-open svg { width: 27px; height: 27px; }
+
+
+/* ====== Commandes communes ================================ */
+
+.bento-card button:focus-visible,
+.bento-card input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.b-box {
+    background: rgba(6, 26, 38, 0.8);
+    border: 1.5px solid rgba(24, 228, 247, 0.75);
+    border-radius: 10px;
+}
+
+.b-key {
+    display: grid;
+    place-items: center;
+    color: var(--neon);
+    background: rgba(6, 30, 42, 0.78);
+    border: 1.8px solid var(--neon);
+    border-radius: 8px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background 0.12s, color 0.12s, transform 0.12s;
+}
+
+.b-key:hover { background: rgba(24, 228, 247, 0.22); }
+.b-key:active,
+.b-key.is-down { color: #04222b; background: var(--neon); transform: scale(0.94); }
+.b-key svg { width: 55%; height: 55%; }
+
+.b-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    font-weight: 700;
+    color: #04161d;
+    background: var(--neon);
+    border-radius: 11px;
+    transition: filter 0.2s, transform 0.12s;
+}
+
+.b-main:hover { filter: brightness(1.12); }
+.b-main:active { transform: scale(0.97); }
+
+.b-range {
+    --fill: 50%;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 32px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.b-range::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--neon) var(--fill), rgba(170, 190, 203, 0.5) var(--fill));
+}
+
+.b-range::-moz-range-track { height: 7px; border-radius: 4px; background: rgba(170, 190, 203, 0.5); }
+.b-range::-moz-range-progress { height: 7px; border-radius: 4px; background: var(--neon); }
+
+.b-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 21px;
+    height: 21px;
+    margin-top: -7px;
+    background: var(--neon);
+    border: 2.5px solid #eafdff;
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(24, 228, 247, 0.8);
+}
+
+.b-range::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    background: var(--neon);
+    border: 2.5px solid #eafdff;
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(24, 228, 247, 0.8);
+}
+
+
+/* ====== Robot ROS2 ======================================== */
+
+.is-ros2 { --x0: 0; --y0: 0.17; --x1: 1; --y1: 1; }
+
+.ros-pad {
+    position: absolute;
+    left: 20px;
+    bottom: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 49px);
+    grid-template-rows: 44px 36px 44px;
+}
+
+.ros-pad .b-key { width: 49px; height: 44px; }
+.ros-pad [data-dir="up"] { grid-area: 1 / 2; }
+.ros-pad [data-dir="left"] { grid-area: 2 / 1; margin-top: -4px; }
+.ros-pad [data-dir="right"] { grid-area: 2 / 3; margin-top: -4px; }
+.ros-pad [data-dir="down"] { grid-area: 3 / 2; }
+
+.ros-drive {
+    position: absolute;
+    right: 23px;
+    bottom: 26px;
+    min-width: 180px;
+    height: 55px;
+    padding: 0 24px;
+    font-size: 24px;
+}
+
+.ros-hint {
+    position: absolute;
+    right: 23px;
+    bottom: 88px;
+    padding: 4px 11px;
+    font-size: 13.5px;
+    background: rgba(6, 22, 33, 0.85);
+    border-radius: 7px;
+}
+
+.ros-hint:empty { display: none; }
+
+
+/* ====== Réseau CAN ======================================== */
+
+.is-can { --x0: 0; --y0: 0.14; --x1: 1; --y1: 1; }
+
+.can-node {
+    position: absolute;
+    width: 27%;
+    height: 44%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.can-node:hover { border-color: rgba(24, 228, 247, 0.7); background: rgba(24, 228, 247, 0.07); }
+
+.can-frame {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2px 11px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+    background: #061b27;
+    border: 1.5px solid var(--neon);
+    border-radius: 7px;
+}
+
+.can-frame span { margin-left: 13px; }
+
+.can-info {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 6px;
+    text-align: center;
+    font-size: 13px;
+    color: #c8d6de;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+
+/* ====== Actionneur AMF ==================================== */
+
+.is-amf { --x0: 0; --y0: 0.17; --x1: 1; --y1: 0.8; }
+
+.amf-ctrl {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 9px;
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    align-items: center;
+    gap: 0 16px;
+}
+
+.amf-ctrl output { grid-column: 1 / -1; text-align: center; font-size: 18px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px #000; }
+.amf-ctrl .b-key { width: 36px; height: 34px; }
+
+
+/* ====== Mesure par shunt ================================== */
+
+.is-shunt { --x0: 0; --y0: 0; --x1: 1; --y1: 0.96; }
+
+.shunt-box {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    display: grid;
+    grid-template-columns: 74px auto;
+    align-items: center;
+    gap: 0 10px;
+    padding: 5px 13px 5px 9px;
+}
+
+.shunt-box canvas { width: 74px; height: 42px; }
+.shunt-box strong { display: block; font-size: 25px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shunt-box small { font-size: 13px; color: #c3e9f0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.shunt-ctrl { position: absolute; left: 15px; bottom: 10px; width: calc(100% - 225px); min-width: 100px; }
+.shunt-ctrl span { display: block; font-size: 13px; text-shadow: 0 1px 6px #000; }
+
+
+/* ====== Robot MQTT ======================================== */
+
+.is-mqtt { --x0: 0; --y0: 0.13; --x1: 0.67; --y1: 0.97; }
+
+.mqtt-box {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 122px;
+    padding: 9px 13px 12px;
+}
+
+.mqtt-link { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 15px; font-weight: 500; }
+.mqtt-link svg { width: 29px; height: 25px; color: var(--neon); }
+
+.mqtt-link i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #46e53c;
+    box-shadow: 0 0 9px #46e53c;
+}
+
+.mqtt-link i.is-busy { background: #ffb020; box-shadow: 0 0 9px #ffb020; }
+.mqtt-box .b-main { height: 38px; border-radius: 8px; }
+.mqtt-box .b-key { height: 38px; border-width: 1.5px; border-color: rgba(230, 242, 247, 0.75); }
+.mqtt-box svg { width: 20px; height: 20px; }
+.mqtt-box .b-key[aria-pressed="true"] { background: rgba(24, 228, 247, 0.16); }
+.mqtt-box .b-main[aria-pressed="true"] { box-shadow: 0 0 18px rgba(24, 228, 247, 0.75); }
+
+.mqtt-log {
+    position: absolute;
+    left: 18px;
+    top: 46px;
+    max-width: 52%;
+    font-size: 13px;
+    color: #cfeaf0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 6px #000, 0 0 3px #000;
+}
+
+
+/* ====== Alarme GSM ======================================== */
+
+.is-gsm { --x0: 0; --y0: 0.08; --x1: 1; --y1: 0.86; }
+
+.gsm-ctrl { position: absolute; left: 20px; bottom: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 25px; }
+
+.gsm-alarm {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    height: 48px;
+    padding: 0 20px;
+    font-size: 18.5px;
+    font-weight: 600;
+    color: #fff;
+    background: #d93a3a;
+    border-radius: 9px;
+    transition: background 0.2s, transform 0.12s;
+}
+
+.gsm-alarm:hover { background: #e64848; }
+.gsm-alarm:active { transform: scale(0.97); }
+.gsm-alarm svg { width: 25px; height: 25px; }
+
+.gsm-switch { position: relative; display: inline-flex; align-items: center; height: 45px; padding: 0 112px 0 17px; font-size: 17px; font-weight: 500; }
+.gsm-switch b { position: absolute; right: 54px; width: 44px; height: 24px; border-radius: 12px; background: #51616c; transition: background 0.2s; }
+.gsm-switch b::after { content: ''; position: absolute; top: 2.5px; left: 2.5px; width: 19px; height: 19px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.gsm-switch[aria-checked="true"] b { background: var(--neon); }
+.gsm-switch[aria-checked="true"] b::after { transform: translateX(20px); }
+.gsm-bars { position: absolute; right: 14px; display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.gsm-bars s { width: 5px; background: var(--neon); border-radius: 1px; }
+.gsm-bars s:nth-child(1) { height: 7px; } .gsm-bars s:nth-child(2) { height: 12px; } .gsm-bars s:nth-child(3) { height: 17px; } .gsm-bars s:nth-child(4) { height: 22px; }
+.gsm-switch[aria-checked="false"] .gsm-bars { opacity: 0.25; }
+
+.gsm-info { position: absolute; left: 21px; top: 50px; font-size: 14.5px; color: #cfe2ea; text-shadow: 0 1px 6px #000; }
+
+
+/* ====== Station météo ===================================== */
+
+.is-meteo { --x0: 0.02; --y0: 0.1; --x1: 0.47; --y1: 1; }
+
+.meteo-box { position: absolute; right: 15px; top: 42px; bottom: 17px; width: 48.5%; display: flex; flex-direction: column; padding: 8px 16px 10px; border-radius: 17px; }
+.meteo-now { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.meteo-now svg { width: 54px; height: 44px; }
+.meteo-now output { font-size: clamp(1.6rem, 2.6vw, 2.45rem); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meteo-plot { position: relative; flex: 1; min-height: 90px; margin: 3px 0 7px; }
+.meteo-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.meteo-ctrl { display: grid; grid-template-columns: 39px 1fr 39px; align-items: center; gap: 19px; }
+.meteo-ctrl .b-key { width: 39px; height: 37px; border-width: 1.5px; }
+
+
+/* ====== Fiche détaillée =================================== */
+
+.sheet {
+    width: min(1080px, calc(100vw - 32px));
+    max-width: none;
+    height: min(900px, calc(100dvh - 32px));
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    color: var(--text);
+    background: var(--bg-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.75);
+}
+
+.sheet::backdrop { background: rgba(3, 8, 15, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.sheet-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+
+.sheet-hero { position: relative; height: clamp(190px, 36vh, 330px); overflow: hidden; background: #0a121c; }
+.sheet-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
+.sheet-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg-alt), transparent 55%); }
+
+.sheet-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    color: #fff;
+    background: rgba(6, 18, 28, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 11px;
+}
+
+.sheet-close:hover { color: #18e4f7; border-color: #18e4f7; }
+.sheet-close svg { width: 22px; height: 22px; }
+.sheet-body { max-width: 920px; margin: 0 auto; padding: 4px 32px 40px; }
+.sheet-body .project-status { margin-bottom: 14px; }
+.sheet-body h3 { font-size: clamp(1.45rem, 3vw, 2.05rem); font-weight: 700; line-height: 1.25; margin-bottom: 16px; }
+.sheet-desc { font-size: 1.02rem; line-height: 1.75; color: var(--text-soft); }
+.sheet-block { margin-top: 30px; }
+.sheet-block h4 { font-size: 1.12rem; font-weight: 600; margin-bottom: 12px; }
+.sheet-block p { color: var(--text-soft); line-height: 1.7; }
+.sheet-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+
+.sheet-chain { display: flex; flex-wrap: wrap; gap: 10px 30px; list-style: none; }
+.sheet-chain li { position: relative; padding: 9px 14px; font-size: 14.5px; font-weight: 500; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 9px; }
+.sheet-chain li + li::before { content: '→'; position: absolute; left: -24px; color: var(--accent); }
+.sheet-note { margin-top: 30px; padding: 12px 16px; font-size: 14px; color: var(--text-soft); background: var(--surface-2); border-radius: 9px; }
+.sheet-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+.sheet-nav button { min-height: 44px; padding: 8px 18px; font-size: 15px; font-weight: 500; border: 1px solid var(--border-strong); border-radius: 9px; }
+.sheet-nav button:hover { border-color: var(--accent); color: var(--accent); }
+html.sheet-open { overflow: hidden; }
+
+
+/* ====== Tablette et mobile ================================ */
+
+@media (max-width: 1240px) {
+    .bento-grid,
+    .bento-grid.is-filtered {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: 270px;
+    }
+    .bento-grid .bento-card { grid-area: auto; }
+    .bento-grid .is-ros2 { grid-column: 1 / -1; grid-row: span 2; }
+    .bento-grid .is-gsm,
+    .bento-grid .is-meteo { grid-column: 1 / -1; grid-row: auto; }
+    .bento-grid.is-filtered .is-ros2 { grid-row: span 2; }
+    .is-gsm, .is-meteo { min-height: 312px; }
+    .bento-grid { grid-auto-rows: minmax(270px, auto); }
+}
+
+@media (max-width: 700px) {
+    .bento { padding: 0 14px; }
+    .bento-grid,
+    .bento-grid.is-filtered { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 268px; }
+    .bento-grid .bento-card,
+    .bento-grid.is-filtered .bento-card { grid-column: auto; grid-row: auto; }
+    .bento-filters { gap: 8px; }
+    .bento-filters button { min-height: 44px; padding: 6px 15px; font-size: 15.5px; }
+    .bento-grid .is-ros2 { height: 460px; --y0: 0.16; --y1: 0.76; }
+    .bento-grid .is-gsm { height: 372px; --y0: 0.17; --y1: 0.74; }
+    .bento-grid .is-meteo { height: 520px; --x0: 0; --x1: 1; --y0: 0.08; --y1: 0.5; }
+    .bento-grid { grid-auto-rows: auto; }
+    .bento-grid .bento-card { height: 268px; }
+    .bento-grid .is-ros2.bento-card { height: 460px; }
+    .bento-grid .is-gsm.bento-card { height: 372px; }
+    .bento-grid .is-meteo.bento-card { height: 520px; }
+    .ros-drive { min-width: 148px; height: 50px; font-size: 20px; right: 16px; bottom: 34px; }
+    .ros-hint { bottom: 92px; right: 16px; }
+    .ros-pad { left: 14px; }
+    .meteo-box { top: auto; left: 12px; right: 12px; width: auto; height: 255px; bottom: 12px; }
+    .gsm-ctrl { left: 14px; right: 14px; gap: 10px; }
+    .gsm-alarm { font-size: 17px; padding: 0 15px; }
+    .sheet { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+    .sheet-body { padding: 4px 18px 32px; }
+    .sheet-cols { grid-template-columns: 1fr; }
+    .sheet-chain { flex-direction: column; align-items: flex-start; gap: 26px; }
+    .sheet-chain li + li::before { content: '↓'; left: 16px; top: -25px; }
+}
+
+/* Laisse la place au bouton « retour en haut » */
+@media (min-width: 701px) { .bento-foot { padding-right: 74px; } }
+@media (max-width: 700px) { .is-meteo .bento-view img { object-position: 12% 50%; } .is-gsm .bento-view img { object-position: 30% 50%; } }
