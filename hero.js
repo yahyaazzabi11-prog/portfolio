@@ -791,7 +791,7 @@
     let visible = true, looping = false, last = 0, clock = 0, slow = 0, level = 0, tick = 0;
 
     function adapt(gap) {
-        if (gap > 1500) return;
+        if (gap > 400) return;      // fenêtre en arrière-plan : le navigateur ralentit, pas la machine
         slow = gap > 26 ? slow + Math.min(6, gap / 28) : Math.max(0, slow - 0.6);
         if (slow < 60 || level > 3) return;
         slow = 0;
